@@ -7,6 +7,20 @@
 <title>CLS Lab — Culture, Language, &amp; Systems | University of Colorado Boulder</title>
 <meta name="description" content="The Culture, Language, &amp; Systems Lab at CU Boulder studies the language systems that transmit and shape modern culture, from internet platforms to literary archives to language models.">
 
+<link rel="canonical" href="https://cls-lab.com/">
+
+<!-- Link previews (Slack, social media, messaging apps) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CLS Lab">
+<meta property="og:url" content="https://cls-lab.com/">
+<meta property="og:title" content="CLS Lab — Culture, Language, &amp; Systems">
+<meta property="og:description" content="A research group at the University of Colorado Boulder working at the boundaries of artificial intelligence and the humanities.">
+<meta property="og:image" content="https://cls-lab.com/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CLS Lab: Culture, Language, &amp; Systems, University of Colorado Boulder">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400..600&display=swap" rel="stylesheet">
@@ -24,7 +38,7 @@
   --body:     #2b2b36;   /* body copy, nav                          */
   --muted:    #55556a;   /* secondary labels, numbers, authors      */
   --rule:     #dddde8;   /* hairlines only, never text              */
-  --blue:     #3f51a8;   /* accent: ampersand, links, nav accent    */
+  --blue:     #3f51a8;   /* accent: ampersand, links               */
   --lav:      #ebf0fa;   /* People section background               */
   --card:     #ffffff;   /* People card background                  */
   --bg:       #ffffff;
@@ -145,8 +159,6 @@ a:focus-visible,summary:focus-visible{
   transition:color .18s ease;
 }
 .nav a:hover{color:var(--ink)}
-.nav a.is-accent{color:var(--blue)}
-.nav a.is-accent:hover{color:var(--ink)}
 
 /* ---------------------------------------------------------------
    Hero
@@ -171,7 +183,7 @@ a:focus-visible,summary:focus-visible{
   color:var(--ink);
   font-size:clamp(40px,6.2vw,84px);
   line-height:1.13;
-  font-weight:350;
+  font-weight:460;
   font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 1;
   letter-spacing:-.015em;
   margin:0;
@@ -179,7 +191,7 @@ a:focus-visible,summary:focus-visible{
 .hero__amp{
   font-style:italic;
   color:var(--blue);
-  font-weight:350;
+  font-weight:460;
   font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 1;
 }
 
@@ -193,6 +205,14 @@ a:focus-visible,summary:focus-visible{
 }
 .hero__lede:last-child{margin-bottom:0}
 .hero__lede b{color:var(--ink)}
+.hero__lede a{
+  color:var(--blue);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  text-decoration-thickness:1px;
+  text-decoration-color:rgba(63,81,168,.45);
+}
+.hero__lede a:hover{text-decoration-color:var(--blue)}
 
 /* ---------------------------------------------------------------
    Generic section shell
@@ -385,21 +405,11 @@ a.person:hover .person__name{color:var(--blue)}
   margin:0;
 }
 .foot__right{text-align:right}
-.foot__right a{
-  font-family:var(--mono);
-  font-size:13px;
-  font-weight:500;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--blue);
-  text-decoration:none;
-}
-.foot__right a:hover{color:var(--ink)}
 .foot__copy{
   font-family:var(--mono);
   font-size:13px;
   color:var(--muted);
-  margin:14px 0 0;
+  margin:0;
 }
 
 /* ---------------------------------------------------------------
@@ -487,7 +497,6 @@ a.person:hover .person__name{color:var(--blue)}
       <a href="#people">People</a>
       <a href="#resources">Resources</a>
       <a href="#join">Join Us</a>
-      <a class="is-accent" href="https://maria-antoniak.github.io">PI Site ↗</a>
     </nav>
   </div>
 </header>
@@ -500,7 +509,7 @@ a.person:hover .person__name{color:var(--blue)}
       <h1 class="hero__title">Culture,<br>Language, <span class="hero__amp">&amp;</span><br>Systems</h1>
     </div>
     <div class="hero__aside">
-      <p class="hero__lede">We work at the boundaries of <b>artificial intelligence</b> and the <b>humanities</b>, building and adapting computational methods as instruments for both measurement and interpretation.</p>
+      <p class="hero__lede">The CLS Lab is a research group led by <a href="https://maria-antoniak.github.io">Dr. Maria Antoniak</a> at the University of Colorado Boulder. We work at the boundaries of <b>artificial intelligence</b> and the <b>humanities</b>, building and adapting computational methods as instruments for both measurement and interpretation.</p>
       <p class="hero__lede">We study the <b>language systems</b> that transmit and shape modern culture, from internet platforms to literary archives to language models. </p>
     </div>
   </div>
@@ -608,47 +617,46 @@ a.person:hover .person__name{color:var(--blue)}
       <p class="section__intro">We bring together researchers from computer science, cultural analytics, linguistics, literary studies, and related fields, united by curiosity about language, computation, and culture.</p>
     </div>
 
-    <!-- PHOTOS: currently hotlinked from the PI site. To self-host instead,
-         run the curl loop in README.md and swap each src to images/<name>.
-         If an image fails to load the circle falls back to a monogram. -->
+    <!-- PHOTOS: 256px JPEGs in images/. If an image fails to load
+         the circle falls back to a monogram. -->
     <div class="people">
       <a class="person" href="https://maria-antoniak.github.io">
-        <img class="person__photo" src="https://maria-antoniak.github.io/resources/images/me_2025_small_cropped_square.png" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;div class=&quot;person__photo person__photo--mono&quot; aria-hidden=&quot;true&quot;&gt;MA&lt;/div&gt;'">
+        <img class="person__photo" src="images/maria.jpg" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;div class=&quot;person__photo person__photo--mono&quot; aria-hidden=&quot;true&quot;&gt;MA&lt;/div&gt;'">
         <div>
           <p class="person__name">Maria Antoniak</p>
           <p class="person__role">Principal Investigator</p>
         </div>
       </a>
       <a class="person" href="https://johnsont4.github.io/">
-        <img class="person__photo" src="https://maria-antoniak.github.io/resources/images/teagan_cropped.jpg" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;div class=&quot;person__photo person__photo--mono&quot; aria-hidden=&quot;true&quot;&gt;TJ&lt;/div&gt;'">
+        <img class="person__photo" src="images/teagan.jpg" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;div class=&quot;person__photo person__photo--mono&quot; aria-hidden=&quot;true&quot;&gt;TJ&lt;/div&gt;'">
         <div>
           <p class="person__name">Teagan Johnson</p>
           <p class="person__role">PhD Student</p>
         </div>
       </a>
       <a class="person" href="https://advaitdeshmukh.com/">
-        <img class="person__photo" src="https://maria-antoniak.github.io/resources/images/advait.jpeg" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;div class=&quot;person__photo person__photo--mono&quot; aria-hidden=&quot;true&quot;&gt;AD&lt;/div&gt;'">
+        <img class="person__photo" src="images/advait.jpg" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;div class=&quot;person__photo person__photo--mono&quot; aria-hidden=&quot;true&quot;&gt;AD&lt;/div&gt;'">
         <div>
           <p class="person__name">Advait Deshmukh</p>
           <p class="person__role">PhD Student</p>
         </div>
       </a>
       <a class="person" href="https://dhasmanaakriti.github.io/">
-        <img class="person__photo" src="https://maria-antoniak.github.io/resources/images/akriti.jpg" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;div class=&quot;person__photo person__photo--mono&quot; aria-hidden=&quot;true&quot;&gt;AD&lt;/div&gt;'">
+        <img class="person__photo" src="images/akriti.jpg" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;div class=&quot;person__photo person__photo--mono&quot; aria-hidden=&quot;true&quot;&gt;AD&lt;/div&gt;'">
         <div>
           <p class="person__name">Akriti Dhasmana</p>
           <p class="person__role">PhD Student</p>
         </div>
       </a>
       <a class="person" href="https://darthbhyrava.com/">
-        <img class="person__photo" src="https://maria-antoniak.github.io/resources/images/harsh_stavanger.jpeg" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;div class=&quot;person__photo person__photo--mono&quot; aria-hidden=&quot;true&quot;&gt;SB&lt;/div&gt;'">
+        <img class="person__photo" src="images/sriharsh.jpg" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;div class=&quot;person__photo person__photo--mono&quot; aria-hidden=&quot;true&quot;&gt;SB&lt;/div&gt;'">
         <div>
           <p class="person__name">Sriharsh Bhyravajjula</p>
           <p class="person__role">Affiliated Researcher</p>
         </div>
       </a>
       <a class="person" href="https://umagunturi.github.io/">
-        <img class="person__photo" src="https://maria-antoniak.github.io/resources/images/uma.png" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;div class=&quot;person__photo person__photo--mono&quot; aria-hidden=&quot;true&quot;&gt;UG&lt;/div&gt;'">
+        <img class="person__photo" src="images/uma.jpg" alt="" width="128" height="128" loading="lazy" decoding="async" onerror="this.outerHTML='&lt;div class=&quot;person__photo person__photo--mono&quot; aria-hidden=&quot;true&quot;&gt;UG&lt;/div&gt;'">
         <div>
           <p class="person__name">Uma Gunturi</p>
           <p class="person__role">Affiliated Researcher</p>
@@ -668,17 +676,17 @@ a.person:hover .person__name{color:var(--blue)}
     </div>
 
     <div class="rows">
-      <a class="row row--link grid" href="https://github.com/advaitdeshmukh/The-Garden-of-Forking-Prompts">
+      <a class="row row--link grid" href="https://github.com/advaitdeshmukh/The-Garden-of-Forking-Prompts/tree/main/data">
         <div>
           <h3 class="rowtitle">WildStories</h3>
         </div>
-        <p class="rowbody">A large-scale dataset of naturally occurring narratives collected from online communities.</p>
+        <p class="rowbody">275,635 story-generation prompts drawn from real user–chatbot conversations in WildChat, labeled with story format, prompt components, and explicit content.</p>
       </a>
-      <a class="row row--link grid" href="https://github.com/advaitdeshmukh/The-Garden-of-Forking-Prompts">
+      <a class="row row--link grid" href="https://github.com/advaitdeshmukh/The-Garden-of-Forking-Prompts/tree/main/data">
         <div>
           <h3 class="rowtitle">WildEdits</h3>
         </div>
-        <p class="rowbody">A dataset of human editing behavior in collaborative and AI-assisted writing contexts.</p>
+        <p class="rowbody">24,291 edit trees tracing how users revise their story prompts, with 100,200 labeled prompt pairs and 165,932 edit actions.</p>
       </a>
       <a class="row row--link grid" href="https://huggingface.co/collections/teagrjohnson/narratives-in-llm-pretraining-data">
         <div>
@@ -768,8 +776,7 @@ a.person:hover .person__name{color:var(--blue)}
       <p class="foot__line">Culture, Language &amp; Systems — University of Colorado Boulder</p>
     </div>
     <div class="foot__right">
-      <a href="https://maria-antoniak.github.io">PI Site ↗</a>
-      <p class="foot__copy">© 2026 CLS Lab</p>
+      <p class="foot__copy">© <span id="year">2026</span> CLS Lab</p>
     </div>
   </div>
 </footer>
@@ -785,6 +792,10 @@ a.person:hover .person__name{color:var(--blue)}
       masthead.classList.toggle('is-stuck', !entries[0].isIntersecting);
     }).observe(sentinel);
   })();
+</script>
+<script>
+  /* Keep the footer year current. The static year is the fallback. */
+  document.getElementById('year').textContent = new Date().getFullYear();
 </script>
 
 </body>
