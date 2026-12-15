@@ -213,6 +213,11 @@ a:focus-visible,summary:focus-visible{
   text-decoration-color:rgba(63,81,168,.45);
 }
 .hero__lede a:hover{text-decoration-color:var(--blue)}
+.nowrap{white-space:nowrap}
+
+.hero__lede a:focus-visible,.foot__funding a:focus-visible{
+  outline:2px solid var(--blue);outline-offset:3px;border-radius:2px;
+}
 
 /* ---------------------------------------------------------------
    Generic section shell
@@ -265,6 +270,39 @@ a:focus-visible,summary:focus-visible{
   line-height:1.6;
   color:var(--muted);
   margin:16px 0 0;
+}
+
+/* Papers: title links to the paper; small link list under the venue */
+.rowtitle a{color:inherit;text-decoration:none;transition:color .18s ease}
+.rowtitle a:hover{color:var(--blue)}
+.paperlinks{
+  display:flex;flex-wrap:wrap;gap:4px 20px;
+  list-style:none;margin:14px 0 0;padding:0;
+}
+.paperlinks a{
+  font-family:var(--mono);
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--blue);
+  text-decoration:none;
+  text-underline-offset:3px;
+}
+.paperlinks a:hover{color:var(--ink);text-decoration:underline}
+.more{margin:32px 0 0}
+.more a{
+  font-family:var(--mono);
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--blue);
+  text-decoration:none;
+}
+.more a:hover{color:var(--ink)}
+.rowtitle a:focus-visible,.paperlinks a:focus-visible,.more a:focus-visible{
+  outline:2px solid var(--blue);outline-offset:3px;border-radius:2px;
 }
 
 /* ---------------------------------------------------------------
@@ -404,6 +442,9 @@ a.person:hover .person__name{color:var(--blue)}
   color:var(--muted);
   margin:0;
 }
+.foot__funding{margin-top:6px}
+.foot__funding a{color:var(--blue);text-decoration:none}
+.foot__funding a:hover{color:var(--ink);text-decoration:underline}
 .foot__right{text-align:right}
 .foot__copy{
   font-family:var(--mono);
@@ -510,7 +551,8 @@ a.person:hover .person__name{color:var(--blue)}
     </div>
     <div class="hero__aside">
       <p class="hero__lede">The CLS Lab is a research group led by <a href="https://maria-antoniak.github.io">Dr. Maria Antoniak</a> at the University of Colorado Boulder. We work at the boundaries of <b>artificial intelligence</b> and the <b>humanities</b>, building and adapting computational methods as instruments for both measurement and interpretation.</p>
-      <p class="hero__lede">We study the <b>language systems</b> that transmit and shape modern culture, from internet platforms to literary archives to language models. </p>
+      <p class="hero__lede">We study the <b>language systems</b> that transmit and shape modern culture, from internet platforms to literary archives to language models.</p>
+      <p class="hero__lede">Our work is funded by <a href="https://www.schmidtsciences.org/">Schmidt Sciences</a> and <a class="nowrap" href="https://www.ukri.org/councils/ahrc/">UKRI-AHRC</a>.</p>
     </div>
   </div>
 </section>
@@ -560,50 +602,75 @@ a.person:hover .person__name{color:var(--blue)}
     </div>
 
     <div class="rows rows--papers">
-      <a class="row row--link grid" href="https://arxiv.org/abs/2609.14677">
+      <article class="row grid">
         <div>
-          <h3 class="rowtitle">The Garden of Forking Prompts: How Users Explore Narrative Space in Story Generation</h3>
+          <h3 class="rowtitle"><a href="https://arxiv.org/abs/2609.14677">The Garden of Forking Prompts: How Users Explore Narrative Space in Story Generation</a></h3>
           <p class="venue">COLM 2026</p>
+          <ul class="paperlinks" aria-label="Links for this paper">
+            <li><a href="https://arxiv.org/abs/2609.14677">arXiv</a></li>
+            <li><a href="https://maria-antoniak.github.io/resources/2026_colm_garden_forking_prompts.pdf">PDF</a></li>
+            <li><a href="https://github.com/advaitdeshmukh/The-Garden-of-Forking-Prompts">Code</a></li>
+            <li><a href="https://github.com/advaitdeshmukh/The-Garden-of-Forking-Prompts/tree/main/data">Data</a></li>
+          </ul>
         </div>
         <div>
           <p class="rowbody">Studies how people revise story prompts in real chatbot logs, introducing WildStories (275K story prompts) and WildEdits (24K edit trees). Develops a framework of edit types to map how users explore narrative possibilities and shows how it can benchmark story generation.</p>
           <p class="authors">Advait Deshmukh, Nora Benedict, Melanie Walsh, Maria Antoniak</p>
         </div>
-      </a>
+      </article>
 
-      <a class="row row--link grid" href="https://aclanthology.org/2026.findings-emnlp.2259/">
+      <article class="row grid">
         <div>
-          <h3 class="rowtitle">Characterizing Narrative Content in Web-scale LLM Pretraining Data</h3>
+          <h3 class="rowtitle"><a href="https://aclanthology.org/2026.findings-emnlp.2259/">Characterizing Narrative Content in Web-scale LLM Pretraining Data</a></h3>
           <p class="venue">EMNLP Findings 2026</p>
+          <ul class="paperlinks" aria-label="Links for this paper">
+            <li><a href="https://aclanthology.org/2026.findings-emnlp.2259/">ACL</a></li>
+            <li><a href="https://arxiv.org/abs/2606.19468">arXiv</a></li>
+            <li><a href="https://github.com/johnsont4/narratives_in_pretraining_data_release">Code</a></li>
+            <li><a href="https://huggingface.co/collections/teagrjohnson/narratives-in-llm-pretraining-data">Data</a></li>
+            <li><a href="https://cls-lab.colorado.edu/tejo9855/dolma_narratives/narradolma/">Explorer</a></li>
+          </ul>
         </div>
         <div>
           <p class="rowbody">Examines narrative structure within Dolma, a massive LLM pretraining corpus, using an 11-dimension framework. Finds that narrative qualities are unevenly distributed across data sources in ways current curation methods can't address.</p>
           <p class="authors">Teagan Johnson, Elliott Ash, Andrew Piper, Maria Antoniak</p>
         </div>
-      </a>
+      </article>
 
-      <a class="row row--link grid" href="https://aclanthology.org/2025.emnlp-main.1783/">
+      <article class="row grid">
         <div>
-          <h3 class="rowtitle">so much depends / upon / a whitespace: Why Whitespace Matters for Poets and LLMs</h3>
+          <h3 class="rowtitle"><a href="https://aclanthology.org/2025.emnlp-main.1783/">so much depends / upon / a whitespace: Why Whitespace Matters for Poets and LLMs</a></h3>
           <p class="venue">EMNLP 2025</p>
+          <ul class="paperlinks" aria-label="Links for this paper">
+            <li><a href="https://aclanthology.org/2025.emnlp-main.1783/">ACL</a></li>
+            <li><a href="https://arxiv.org/abs/2510.16713">arXiv</a></li>
+            <li><a href="https://github.com/darthbhyrava/wisp">Code</a></li>
+          </ul>
         </div>
         <div>
           <p class="rowbody">Examines how whitespace functions as a meaningful artistic element in poetry, finding that LLMs largely fail to replicate the whitespace patterns seen in published poems, with implications for how pretraining data is linearized.</p>
           <p class="authors">Sriharsh Bhyravajjula, Melanie Walsh, Anna Preus, Maria Antoniak</p>
         </div>
-      </a>
+      </article>
 
-      <a class="row row--link grid" href="https://aclanthology.org/2025.acl-long.1272/">
+      <article class="row grid">
         <div>
-          <h3 class="rowtitle">Research Borderlands: Analysing Writing Across Research Cultures</h3>
+          <h3 class="rowtitle"><a href="https://aclanthology.org/2025.acl-long.1272/">Research Borderlands: Analysing Writing Across Research Cultures</a></h3>
           <p class="venue">ACL 2025</p>
+          <ul class="paperlinks" aria-label="Links for this paper">
+            <li><a href="https://aclanthology.org/2025.acl-long.1272/">ACL</a></li>
+            <li><a href="https://arxiv.org/abs/2506.00784">arXiv</a></li>
+            <li><a href="https://github.com/shaily99/research_borderlands">Code</a></li>
+          </ul>
         </div>
         <div>
           <p class="rowbody">Studies cultural norms in academic writing across disciplines. Through both computational experiments and interviews with interdisciplinary researchers, shows how LLMs tend to homogenize writing rather than adapt to distinct research cultures.</p>
           <p class="authors">Shaily Bhatt, Tal August, Maria Antoniak</p>
         </div>
-      </a>
+      </article>
+
     </div>
+    <p class="more"><a href="https://maria-antoniak.github.io/publications">All publications →</a></p>
   </div>
 </section>
 
@@ -774,6 +841,7 @@ a.person:hover .person__name{color:var(--blue)}
     <div>
       <p class="foot__name">CLS Lab</p>
       <p class="foot__line">Culture, Language &amp; Systems — University of Colorado Boulder</p>
+      <p class="foot__line foot__funding">Our work is funded by <a href="https://www.schmidtsciences.org/">Schmidt Sciences</a> and <a href="https://www.ukri.org/councils/ahrc/">UKRI-AHRC</a>.</p>
     </div>
     <div class="foot__right">
       <p class="foot__copy">© <span id="year">2026</span> CLS Lab</p>
