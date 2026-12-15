@@ -21,10 +21,10 @@
    --------------------------------------------------------------- */
 :root{
   --ink:      #0a0a0a;   /* headings, wordmark, nav hover           */
-  --body:     #3f3f4c;   /* body copy, nav                          */
-  --muted:    #5c5c6b;   /* secondary labels, numbers, authors      */
+  --body:     #2b2b36;   /* body copy, nav                          */
+  --muted:    #55556a;   /* secondary labels, numbers, authors      */
   --rule:     #dddde8;   /* hairlines only, never text              */
-  --blue:     #3f51a8;   /* accent: eyebrows, lede, links, "live"   */
+  --blue:     #3f51a8;   /* accent: ampersand, links, nav accent    */
   --lav:      #ebf0fa;   /* People section background               */
   --card:     #ffffff;   /* People card background                  */
   --bg:       #ffffff;
@@ -51,8 +51,8 @@ body{
   background:var(--bg);
   color:var(--body);
   font-family:var(--sans);
-  font-size:16px;
-  line-height:1.65;
+  font-size:17px;
+  line-height:1.7;
   -webkit-font-smoothing:antialiased;
 }
 a{color:inherit}
@@ -77,16 +77,6 @@ a:focus-visible,summary:focus-visible{
 }
 
 /* ---------- shared type roles ---------- */
-.eyebrow{
-  font-family:var(--mono);
-  font-size:12px;
-  font-weight:500;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:var(--blue);
-  margin:0 0 14px;
-}
-
 .display{
   font-family:var(--serif);
   font-weight:640;
@@ -129,7 +119,7 @@ a:focus-visible,summary:focus-visible{
 .wordmark{
   display:inline-flex;
   align-items:center;
-  gap:10px;
+  gap:16px;
   text-decoration:none;
   color:var(--ink);
 }
@@ -146,9 +136,9 @@ a:focus-visible,summary:focus-visible{
 .nav{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
 .nav a{
   font-family:var(--mono);
-  font-size:12px;
+  font-size:13px;
   font-weight:500;
-  letter-spacing:.12em;
+  letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--body);
   text-decoration:none;
@@ -161,16 +151,16 @@ a:focus-visible,summary:focus-visible{
 /* ---------------------------------------------------------------
    Hero
    --------------------------------------------------------------- */
-.hero{padding:42px 0 80px}
+.hero{padding:64px 0 96px;background:var(--lav)}
 .hero .wrap{align-items:start}
 .hero__main{grid-column:1 / var(--split);min-width:0}
 .hero__aside{grid-column:var(--split) / -1;min-width:0}
 
 .hero__kicker{
   font-family:var(--mono);
-  font-size:12px;
+  font-size:15px;
   font-weight:500;
-  letter-spacing:.14em;
+  letter-spacing:.1em;
   text-transform:uppercase;
   color:var(--muted);
   margin:0 0 32px;
@@ -196,12 +186,13 @@ a:focus-visible,summary:focus-visible{
 /* right column sits lower, level with the title's second line */
 .hero__aside{padding-top:clamp(56px,8vw,117px)}
 .hero__lede{
-  color:var(--blue);
-  font-size:18px;
+  color:var(--body);
+  font-size:19px;
   line-height:1.65;
   margin:0 0 28px;
 }
 .hero__lede:last-child{margin-bottom:0}
+.hero__lede b{color:var(--ink)}
 
 /* ---------------------------------------------------------------
    Generic section shell
@@ -216,7 +207,7 @@ a:focus-visible,summary:focus-visible{
 .section__intro p:last-child{margin-bottom:0}
 /* callout for the one thing applicants must not miss */
 .section__note{
-  color:var(--blue);
+  color:var(--ink);
   background:var(--lav);
   border-left:3px solid var(--blue);
   padding:16px 20px;
@@ -242,32 +233,19 @@ a:focus-visible,summary:focus-visible{
 
 .venue{
   font-family:var(--mono);
-  font-size:12px;
+  font-size:13px;
   font-weight:500;
-  letter-spacing:.12em;
+  letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--muted);
   margin:10px 0 0;
 }
 .authors{
-  font-family:var(--mono);
-  font-size:12px;
-  line-height:1.7;
+  font-size:15px;
+  line-height:1.6;
   color:var(--muted);
   margin:16px 0 0;
 }
-
-/* availability label for datasets: plain text, colour carries state */
-.status{
-  font-family:var(--mono);
-  font-size:12px;
-  font-weight:500;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  margin:10px 0 0;
-}
-.status--live{color:var(--blue)}
-.status--soon{color:var(--muted)}
 
 /* ---------------------------------------------------------------
    People
@@ -321,9 +299,9 @@ a.person:hover .person__name{color:var(--blue)}
 }
 .person__role{
   font-family:var(--mono);
-  font-size:12px;
+  font-size:13px;
   font-weight:500;
-  letter-spacing:.1em;
+  letter-spacing:.06em;
   text-transform:uppercase;
   color:var(--muted);
   margin:6px 0 0;
@@ -371,7 +349,7 @@ a.person:hover .person__name{color:var(--blue)}
 .faq details[open] summary .sign{transform:rotate(45deg);color:var(--blue)}
 
 .faq .answer{padding:0 0 32px}
-.faq .answer > div{grid-column:1 / 11;min-width:0}
+.faq .answer > div{grid-column:1 / 11;min-width:0;max-width:68ch}
 .faq .answer p{margin:0 0 14px}
 .faq .answer > div > :last-child{margin-bottom:0}
 .faq .answer ul{margin:0 0 14px;padding-left:20px}
@@ -401,17 +379,17 @@ a.person:hover .person__name{color:var(--blue)}
 }
 .foot__line{
   font-family:var(--mono);
-  font-size:12px;
-  letter-spacing:.04em;
+  font-size:13px;
+  letter-spacing:.02em;
   color:var(--muted);
   margin:0;
 }
 .foot__right{text-align:right}
 .foot__right a{
   font-family:var(--mono);
-  font-size:12px;
+  font-size:13px;
   font-weight:500;
-  letter-spacing:.12em;
+  letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--blue);
   text-decoration:none;
@@ -419,7 +397,7 @@ a.person:hover .person__name{color:var(--blue)}
 .foot__right a:hover{color:var(--ink)}
 .foot__copy{
   font-family:var(--mono);
-  font-size:12px;
+  font-size:13px;
   color:var(--muted);
   margin:14px 0 0;
 }
@@ -533,8 +511,7 @@ a.person:hover .person__name{color:var(--blue)}
   <div class="wrap">
     <div class="section__head grid">
       <div>
-        <p class="eyebrow">Research</p>
-        <h2 class="display">What we study</h2>
+        <h2 class="display">Research</h2>
       </div>
       <p class="section__intro">We use <strong>natural language processing</strong> methods and models to study cultural patterns in complex human systems, and we bring humanistic nuance back to the design and evaluation of those methods and models. We keep real people and naturally occurring language at the center of our work, and we value interdisciplinary collaboration and open science.</p>
     </div>
@@ -569,7 +546,6 @@ a.person:hover .person__name{color:var(--blue)}
   <div class="wrap">
     <div class="section__head grid">
       <div>
-        <p class="eyebrow">Recent Papers</p>
         <h2 class="display">Selected work</h2>
       </div>
     </div>
@@ -586,10 +562,10 @@ a.person:hover .person__name{color:var(--blue)}
         </div>
       </a>
 
-      <a class="row row--link grid" href="https://arxiv.org/abs/2606.19468">
+      <a class="row row--link grid" href="https://aclanthology.org/2026.findings-emnlp.2259/">
         <div>
           <h3 class="rowtitle">Characterizing Narrative Content in Web-scale LLM Pretraining Data</h3>
-          <p class="venue">arXiv 2026</p>
+          <p class="venue">EMNLP Findings 2026</p>
         </div>
         <div>
           <p class="rowbody">Examines narrative structure within Dolma, a massive LLM pretraining corpus, using an 11-dimension framework. Finds that narrative qualities are unevenly distributed across data sources in ways current curation methods can't address.</p>
@@ -627,7 +603,6 @@ a.person:hover .person__name{color:var(--blue)}
   <div class="wrap">
     <div class="section__head grid">
       <div>
-        <p class="eyebrow">People</p>
         <h2 class="display">Our team</h2>
       </div>
       <p class="section__intro">We bring together researchers from computer science, cultural analytics, linguistics, literary studies, and related fields, united by curiosity about language, computation, and culture.</p>
@@ -688,7 +663,6 @@ a.person:hover .person__name{color:var(--blue)}
   <div class="wrap">
     <div class="section__head grid">
       <div>
-        <p class="eyebrow">Resources</p>
         <h2 class="display">Datasets &amp; Tools</h2>
       </div>
     </div>
@@ -697,35 +671,30 @@ a.person:hover .person__name{color:var(--blue)}
       <a class="row row--link grid" href="https://github.com/advaitdeshmukh/The-Garden-of-Forking-Prompts">
         <div>
           <h3 class="rowtitle">WildStories</h3>
-          <p class="status status--live">Available</p>
         </div>
         <p class="rowbody">A large-scale dataset of naturally occurring narratives collected from online communities.</p>
       </a>
       <a class="row row--link grid" href="https://github.com/advaitdeshmukh/The-Garden-of-Forking-Prompts">
         <div>
           <h3 class="rowtitle">WildEdits</h3>
-          <p class="status status--live">Available</p>
         </div>
         <p class="rowbody">A dataset of human editing behavior in collaborative and AI-assisted writing contexts.</p>
       </a>
-      <a class="row row--link grid" href="https://arxiv.org/abs/2606.19468">
+      <a class="row row--link grid" href="https://huggingface.co/collections/teagrjohnson/narratives-in-llm-pretraining-data">
         <div>
           <h3 class="rowtitle">NarraBERT</h3>
-          <p class="status status--live">Available</p>
         </div>
         <p class="rowbody">A model for detecting and classifying narrative content across web-scale text corpora.</p>
       </a>
-      <a class="row row--link grid" href="https://arxiv.org/abs/2606.19468">
+      <a class="row row--link grid" href="https://cls-lab.colorado.edu/tejo9855/dolma_narratives/narradolma/">
         <div>
           <h3 class="rowtitle">NarraDolma</h3>
-          <p class="status status--live">Available</p>
         </div>
         <p class="rowbody">Narrative annotations over the Dolma pretraining corpus, enabling large-scale analysis of story structure in LLM training data.</p>
       </a>
       <a class="row row--link grid" href="https://aclanthology.org/2023.acl-demo.36/">
         <div>
           <h3 class="rowtitle">Riveter</h3>
-          <p class="status status--live">Available</p>
         </div>
         <p class="rowbody">A Python package for measuring semantic properties of entities — power, agency, and sentiment — across text corpora.</p>
       </a>
@@ -738,7 +707,6 @@ a.person:hover .person__name{color:var(--blue)}
   <div class="wrap">
     <div class="section__head grid">
       <div>
-        <p class="eyebrow">Join Us</p>
         <h2 class="display">Interested in joining<br>the lab?</h2>
       </div>
       <div class="section__intro">
